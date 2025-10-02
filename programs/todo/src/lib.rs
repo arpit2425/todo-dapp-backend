@@ -20,6 +20,7 @@ pub mod todo {
         note.author = ctx.accounts.owner.key();
         note.title = title;
         note.content = content;
+        msg!("Note created with title: {} and content: {}", note.title, note.content);
 
 
         Ok(())
@@ -32,11 +33,15 @@ pub mod todo {
         note.content = content;
 
         note.updated_at = clock.unix_timestamp;
+        msg!("Note updated with title: {} and content: {}", note.title, note.content);
+
         Ok(())
     }
     pub fn delete_note(ctx: Context<DeleteNote>)->Result<()>{
         let note=&ctx.accounts.note;
         require!(note.author==ctx.accounts.owner.key(),ErrorCode::NotOwner);
+        msg!("Note deleted ");
+
         Ok(())
     }
 }
